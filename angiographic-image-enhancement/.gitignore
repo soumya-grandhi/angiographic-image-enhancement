@@ -1,0 +1,17 @@
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+.env
+venv/
+angio_env/
+
+data/raw/*
+data/processed/*
+outputs/enhanced_images/*
+
+.DS_Store
+Thumbs.db
+
+.ipynb_checkpoints/
