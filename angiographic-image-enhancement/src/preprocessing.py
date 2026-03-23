@@ -14,7 +14,7 @@ import numpy as np
 import os
 #from src.utils import load_grayscale_image
 
-def preprocess_image(image_path, output_path, img_size=(224,224)):
+def preprocess_image(image_path, img_size=(224,224)):
     #image = load_grayscale_image(image_path)
     
     image = cv2.imread(image_path,cv2.IMREAD_GRAYSCALE)
@@ -25,7 +25,5 @@ def preprocess_image(image_path, output_path, img_size=(224,224)):
     image = image.astype(np.float32)/255.0
     image = cv2.GaussianBlur(image,(5,5),0)
     processed_image = (image*255).astype(np.uint8)
-    os.makedirs(os.path.dirname(output_path),exist_ok=True)
-    cv2.imwrite(output_path,processed_image)
 
     return processed_image

@@ -4,8 +4,7 @@ import numpy as np
 
 from src.preprocessing import preprocess_image
 from src.neutrosophic import neutrosophic_transform, enhance_image
-from src.evaluation import evaluate_image
-from src.advanced_evaluation import edge_preservation_index, contrast_improvement_index
+from src.evaluation import evaluate_image,edge_preservation_index, contrast_improvement_index
 
 def evaluate_dataset(input_dir):
     psnr_scores = []
@@ -26,7 +25,7 @@ def evaluate_dataset(input_dir):
             continue
 
         processed = preprocess_image(
-            image_path, output_path=f"data/processed/{image_name}"
+            image_path
         )
 
         T,I,F = neutrosophic_transform(processed)
