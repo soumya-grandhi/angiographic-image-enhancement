@@ -3,3 +3,4 @@ opencv-python
 matplotlib
 tensorflow
 scikit-image
+pandas

@@ -4,7 +4,6 @@ import os
 import pandas as pd
 
 from src.evaluation import evaluate_image, contrast_improvement_index, edge_preservation_index
-from src.neutrosophic import neutrosophic_transform, enhance_image
 from src.preprocessing import preprocess_image
 
 def histogram_equalization(image):
@@ -16,11 +15,6 @@ def clahe_enhancement(image):
 
 def gaussian_filtering(image):
     return cv2.GaussianBlur(image, (5,5), 0)
-
-def neutrosophic_enhancement(image):
-    T,I,F = neutrosophic_transform(image)
-    enhanced = enhance_image(T,I,F)
-    return enhanced
 
 def compute_all_metrics(original, enhanced):
     psnr, ssim = evaluate_image(original, enhanced)
@@ -40,7 +34,6 @@ def comparison(dataset_path):
         "Histogram Equalization" : histogram_equalization,
         "CLAHE"                  : clahe_enhancement,
         "Gaussian Filtering"     : gaussian_filtering,
-        "Proposed (Neutrosophic)": neutrosophic_enhancement,
     }
 
     results = {m: {"PSNR": [], "SSIM": [], "EPI": [], "CII": []} for m in methods}
@@ -49,27 +42,16 @@ def comparison(dataset_path):
         fpath = os.path.join(dataset_path,fname)
         original = preprocess_image(fpath)
 
-        if original.dtype != np.uint8:
-            original = (original * 255).astype(np.uint8)
-
-        if len(original.shape) == 3:
-            original = cv2.cvtColor(original, cv2.COLOR_BGR2GRAY)
-
         for method_name, method_fn in methods.items():
-            try:
-                enhanced = method_fn(original)
- 
-                if enhanced.dtype != np.uint8:
-                    enhanced = np.clip(enhanced * 255, 0, 255).astype(np.uint8)
- 
-                metrics = compute_all_metrics(original, enhanced)
- 
-                for key in ["PSNR", "SSIM", "EPI", "CII"]:
-                    results[method_name][key].append(metrics[key])
- 
-            except Exception as e:
-                print(f"[WARN] {method_name} failed on {fname}: {e}")
-                continue
+            enhanced = method_fn(original)
+
+            if enhanced.dtype != np.uint8:
+                enhanced = np.clip(enhanced * 255, 0, 255).astype(np.uint8)
+
+            metrics = compute_all_metrics(original, enhanced)
+
+            for key in ["PSNR", "SSIM", "EPI", "CII"]:
+                results[method_name][key].append(metrics[key])
 
     print(f"{'Method':<28} {'PSNR':>8} {'SSIM':>8} {'EPI':>8} {'CII':>8}")
  
@@ -80,8 +62,7 @@ def comparison(dataset_path):
         avg_epi  = round(np.mean(metric_lists["EPI"]),  4)
         avg_cii  = round(np.mean(metric_lists["CII"]),  4)
  
-        marker = " ◄ YOUR METHOD" if "Neutrosophic" in method_name else ""
-        print(f"{method_name:<28} {avg_psnr:>8} {avg_ssim:>8} {avg_epi:>8} {avg_cii:>8}{marker}")
+        print(f"{method_name:<28} {avg_psnr:>8} {avg_ssim:>8} {avg_epi:>8} {avg_cii:>8}")
  
         rows.append({
             "Method": method_name,

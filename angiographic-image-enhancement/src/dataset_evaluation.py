@@ -47,9 +47,9 @@ def evaluate_dataset(input_dir):
     mean_cii = np.mean(cii_scores)
 
     print("Dataset Results:")
-    print(f"Average PSNR: {mean_psnr:.2f}")
+    print(f"Average PSNR: {mean_psnr:.4f}")
     print(f"Average SSIM: {mean_ssim:.4f}")
-    print(f"Average EPI: {mean_epi:.2f}")
-    print(f"Average CII: {mean_cii:.2f}")
+    print(f"Average EPI: {mean_epi:.4f}")
+    print(f"Average CII: {mean_cii:.4f}")
 
-    return mean_psnr, mean_ssim
+    return mean_psnr, mean_ssim, mean_epi, mean_cii

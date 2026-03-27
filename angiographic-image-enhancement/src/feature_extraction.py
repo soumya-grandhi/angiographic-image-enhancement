@@ -25,7 +25,7 @@ model = Model(inputs = base_model.input, outputs = base_model.output)
 def extract_features(image):
     image_rgb = cv2.cvtColor(image, cv2.COLOR_GRAY2RGB)
     image_rgb = cv2.resize(image_rgb,(224,224)) #MobileNet input size
-    
+
     image_array = np.expand_dims(image_rgb,axis=0)
     image_array = preprocess_input(image_array)
 

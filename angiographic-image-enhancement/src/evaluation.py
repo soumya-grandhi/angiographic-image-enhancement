@@ -1,5 +1,5 @@
 """
-Evaluation Metrics: 
+Evaluation Metrics:
 Compare original and enhanced image using performance metrics such as
 PSNR -> measures noise reduction
 SSIM -> measures structural similarity (for medical images)
